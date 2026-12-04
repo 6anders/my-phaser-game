@@ -1,5 +1,7 @@
 import { MainGame } from "./scenes/main-game";
+import { GameOver } from "./scenes/game-over";
 import { AUTO, Game, Scale, Types } from "phaser";
+import { GameUi } from "./scenes/game-ui";
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -16,11 +18,11 @@ const config: Types.Core.GameConfig = {
   physics: {
     default: "arcade",
     arcade: {
-      gravity: { y: 300 },
+      gravity: { x:0, y: 300 },
       debug: true,
     },
   },
-  scene: [MainGame],
+  scene: [MainGame, GameUi, GameOver],
 };
 
 const StartGame = (parent: string) => {
